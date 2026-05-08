@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>БудТрейд ХХК</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--navy:#0f2942;
+--navy2:#1a3a5c;
+--gold:#f59e0b;
+--gold2:#d97706;
+
+--text:#1a1a2e;
+--text2:#6b7280;
+
+--bg:#ffffff;
+--bg2:#f8fafc;
+
+--border:#e5e7eb;
+
+--font:Arial, Helvetica, sans-serif;
+}
+
+body{
+font-family:var(--font);
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+
+/* NAV */
+
+.nav{
+height:70px;
+background:var(--navy);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 2rem;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+color:#fff;
+font-size:20px;
+font-weight:bold;
+}
+
+.logo-box{
+width:38px;
+height:38px;
+background:var(--gold);
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#111;
+font-size:20px;
+}
+
+.nav-links{
+display:flex;
+gap:10px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.75);
+padding:8px 14px;
+border-radius:8px;
+font-size:14px;
+transition:0.2s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,0.08);
+color:#fff;
+}
+
+.nav-btn{
+background:var(--gold);
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+background:var(--navy);
+padding:5rem 2rem;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:2rem;
+flex-wrap:wrap;
+}
+
+.hero-left{
+max-width:600px;
+}
+
+.badge{
+display:inline-block;
+padding:6px 14px;
+border-radius:20px;
+background:rgba(245,158,11,0.15);
+border:1px solid rgba(245,158,11,0.3);
+color:var(--gold);
+font-size:12px;
+margin-bottom:1.5rem;
+}
+
+.hero h1{
+font-size:52px;
+line-height:1.15;
+color:#fff;
+margin-bottom:1.2rem;
+}
+
+.hero h1 span{
+color:var(--gold);
+}
+
+.hero p{
+color:rgba(255,255,255,0.7);
+margin-bottom:2rem;
+font-size:15px;
+}
+
+.hero-btns{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn1{
+background:var(--gold);
+border:none;
+padding:12px 24px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn2{
+background:transparent;
+border:1px solid rgba(255,255,255,0.2);
+color:#fff;
+padding:12px 24px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+width:260px;
+}
+
+.stat{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+padding:1.2rem;
+border-radius:14px;
+text-align:center;
+}
+
+.stat h2{
+color:var(--gold);
+font-size:28px;
+}
+
+.stat p{
+font-size:12px;
+margin-top:5px;
+color:rgba(255,255,255,0.6);
+}
+
+/* SECTION */
+
+.section{
+padding:4rem 2rem;
+}
+
+.section-alt{
+background:var(--bg2);
+}
+
+.section-title{
+margin-bottom:2rem;
+}
+
+.tag{
+display:inline-block;
+background:rgba(245,158,11,0.1);
+color:#854F0B;
+padding:4px 12px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+margin-bottom:12px;
+}
+
+.section-title h2{
+font-size:36px;
+margin-bottom:10px;
+}
+
+.section-title h2 span{
+color:var(--gold2);
+}
+
+.section-title p{
+color:var(--text2);
+}
+
+/* GRID */
+
+.grid-3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+/* CARD */
+
+.card{
+background:#fff;
+border:1px solid var(--border);
+border-radius:16px;
+padding:1.5rem;
+transition:0.25s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.icon{
+width:55px;
+height:55px;
+border-radius:12px;
+background:rgba(245,158,11,0.12);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+color:var(--gold2);
+margin-bottom:1rem;
+}
+
+.card h3{
+margin-bottom:8px;
+}
+
+.card p{
+font-size:14px;
+color:var(--text2);
+}
+
+/* PROJECT */
+
+.project{
+overflow:hidden;
+padding:0;
+}
+
+.project-img{
+height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+}
+
+.project-info{
+padding:1.3rem;
+}
+
+/* TESTIMONIAL */
+
+.testimonial{
+padding:1.5rem;
+}
+
+.stars{
+color:var(--gold);
+margin-bottom:1rem;
+}
+
+.testimonial p{
+font-style:italic;
+margin-bottom:1rem;
+}
+
+.author{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.avatar{
+width:42px;
+height:42px;
+border-radius:50%;
+background:var(--navy2);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-weight:bold;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:2rem;
+align-items:start;
+}
+
+.about p{
+margin-bottom:1rem;
+color:var(--text2);
+}
+
+.about-stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.about-box{
+background:#fff;
+border:1px solid var(--border);
+border-radius:14px;
+padding:1.5rem;
+text-align:center;
+}
+
+.about-box h2{
+font-size:32px;
+color:var(--navy2);
+}
+
+/* CONTACT */
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1.3fr;
+gap:2rem;
+}
+
+.contact-card{
+background:var(--navy2);
+padding:1.5rem;
+border-radius:16px;
+color:#fff;
+}
+
+.contact-item{
+display:flex;
+gap:12px;
+margin-bottom:1rem;
+}
+
+.contact-icon{
+width:40px;
+height:40px;
+border-radius:10px;
+background:rgba(245,158,11,0.15);
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--gold);
+}
+
+.form{
+background:#fff;
+border:1px solid var(--border);
+padding:1.8rem;
+border-radius:16px;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.group{
+margin-bottom:1rem;
+}
+
+.group label{
+display:block;
+margin-bottom:6px;
+font-size:13px;
+}
+
+.group input,
+.group textarea,
+.group select{
+width:100%;
+padding:11px;
+border:1px solid var(--border);
+border-radius:8px;
+font-size:14px;
+}
+
+.group textarea{
+height:100px;
+resize:none;
+}
+
+.submit{
+width:100%;
+background:var(--navy2);
+color:#fff;
+border:none;
+padding:13px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* FOOTER */
+
+.footer{
+background:var(--navy);
+padding:2rem;
+color:#fff;
+text-align:center;
+margin-top:3rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.grid-3{
+grid-template-columns:1fr;
+}
+
+.about,
+.contact{
+grid-template-columns:1fr;
+}
+
+.row{
+grid-template-columns:1fr;
+}
+
+.hero{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.stats{
+width:100%;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.nav{
+flex-wrap:wrap;
+height:auto;
+padding:1rem;
+gap:1rem;
+}
+
+.nav-links{
+flex-wrap:wrap;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav class="nav">
+
+<div class="logo">
+<div class="logo-box">
+<i class="ti ti-building-skyscraper"></i>
+</div>
+БудТрейд ХХК
+</div>
+
+<div class="nav-links">
+<a href="#">Нүүр</a>
+<a href="#">Үйлчилгээ</a>
+<a href="#">Төслүүд</a>
+<a href="#">Бидний тухай</a>
+<a href="#">Холбоо барих</a>
+</div>
+
+<button class="nav-btn">
+Үнийн санал
+</button>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="badge">
+Монголын тэргүүлэх барилгын компани
+</div>
+
+<h1>
+Таны мөрөөдлийн <span>барилгыг</span> бид бүтээнэ
+</h1>
+
+<p>
+Орон сууц, арилжааны болон аж үйлдвэрийн барилга байгууламж барих чиглэлээр 15 гаруй жилийн туршлагатай.
+</p>
+
+<div class="hero-btns">
+<button class="btn1">Төслүүд харах</button>
+<button class="btn2">Холбоо барих</button>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>250+</h2>
+<p>Төсөл</p>
+</div>
+
+<div class="stat">
+<h2>15</h2>
+<p>Жилийн туршлага</p>
+</div>
+
+<div class="stat">
+<h2>98%</h2>
+<p>Цагт нь дуусгасан</p>
+</div>
+
+<div class="stat">
+<h2>100+</h2>
+<p>Ажилтан</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section section-alt">
+
+<div class="section-title">
+<div class="tag">ҮЙЛЧИЛГЭЭ</div>
+<h2>Бидний <span>үйлчилгээнүүд</span></h2>
+<p>Барилгын бүхий л чиглэлээр цогц үйлчилгээ</p>
+</div>
+
+<div class="grid-3">
+
+<div class="card">
+<div class="icon">
+<i class="ti ti-home"></i>
+</div>
+<h3>Орон сууц</h3>
+<p>Орон сууц болон хаусны барилгын ажил.</p>
+</div>
+
+<div class="card">
+<div class="icon">
+<i class="ti ti-building"></i>
+</div>
+<h3>Арилжааны барилга</h3>
+<p>Оффис, худалдааны төв, үйлчилгээний барилга.</p>
+</div>
+
+<div class="card">
+<div class="icon">
+<i class="ti ti-tool"></i>
+</div>
+<h3>Засвар үйлчилгээ</h3>
+<p>Дотор болон гадна засварын цогц ажил.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECT -->
+
+<section class="section">
+
+<div class="section-title">
+<div class="tag">ТӨСЛҮҮД</div>
+<h2>Сүүлийн <span>төслүүд</span></h2>
+</div>
+
+<div class="grid-3">
+
+<div class="card project">
+<div class="project-img" style="background:#e8f4fd;">🏢</div>
+<div class="project-info">
+<h3>Туул Тауэр</h3>
+<p>16 давхар оффисын барилга</p>
+</div>
+</div>
+
+<div class="card project">
+<div class="project-img" style="background:#fff7ed;">🏠</div>
+<div class="project-info">
+<h3>Ногоон Хороолол</h3>
+<p>80 айлын орон сууц</p>
+</div>
+</div>
+
+<div class="card project">
+<div class="project-img" style="background:#f0fdf4;">🏭</div>
+<div class="project-info">
+<h3>Дархан Үйлдвэр</h3>
+<p>Аж үйлдвэрийн цогцолбор</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIAL -->
+
+<section class="section section-alt">
+
+<div class="section-title">
+<div class="tag">ҮЙЛЧЛҮҮЛЭГЧИД</div>
+<h2>Хэрэглэгчдийн <span>сэтгэгдэл</span></h2>
+</div>
+
+<div class="grid-3">
+
+<div class="card testimonial">
+<div class="stars">★★★★★</div>
+<p>
+"Маш чанартай, хурдан ажилласан."
+</p>
+
+<div class="author">
+<div class="avatar">Б.О</div>
+<div>
+<strong>Б. Очирбат</strong>
+</div>
+</div>
+</div>
+
+<div class="card testimonial">
+<div class="stars">★★★★★</div>
+<p>
+"Мэргэжлийн хамт олон байна."
+</p>
+
+<div class="author">
+<div class="avatar">Д.М</div>
+<div>
+<strong>Д. Мөнхзул</strong>
+</div>
+</div>
+</div>
+
+<div class="card testimonial">
+<div class="stars">★★★★★</div>
+<p>
+"Үнэ боломжийн, чанар сайн."
+</p>
+
+<div class="author">
+<div class="avatar">Г.Э</div>
+<div>
+<strong>Г. Энхбат</strong>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section">
+
+<div class="section-title">
+<div class="tag">БИДНИЙ ТУХАЙ</div>
+<h2>15 жилийн <span>туршлага</span></h2>
+</div>
+
+<div class="about">
+
+<div>
+<p>
+БудТрейд ХХК нь 2009 оноос хойш Монголын барилгын салбарт үйл ажиллагаа явуулж байна.
+</p>
+
+<p>
+Бид орон сууц, арилжааны барилга, засвар үйлчилгээ болон зураг төслийн цогц үйлчилгээ үзүүлдэг.
+</p>
+</div>
+
+<div class="about-stats">
+
+<div class="about-box">
+<h2>250+</h2>
+<p>Төсөл</p>
+</div>
+
+<div class="about-box">
+<h2>500+</h2>
+<p>Үйлчлүүлэгч</p>
+</div>
+
+<div class="about-box">
+<h2>21</h2>
+<p>Аймаг</p>
+</div>
+
+<div class="about-box">
+<h2>100+</h2>
+<p>Мэргэжилтэн</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section section-alt">
+
+<div class="section-title">
+<div class="tag">ХОЛБОО БАРИХ</div>
+<h2>Бидэнтэй <span>холбогдоорой</span></h2>
+</div>
+
+<div class="contact">
+
+<div class="contact-card">
+
+<div class="contact-item">
+<div class="contact-icon">
+<i class="ti ti-phone"></i>
+</div>
+
+<div>
+<h4>Утас</h4>
+<p>+976 9911-2233</p>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">
+<i class="ti ti-mail"></i>
+</div>
+
+<div>
+<h4>И-мэйл</h4>
+<p>info@budtrade.mn</p>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">
+<i class="ti ti-map-pin"></i>
+</div>
+
+<div>
+<h4>Хаяг</h4>
+<p>Сүхбаатар дүүрэг, УБ</p>
+</div>
+</div>
+
+</div>
+
+<div class="form">
+
+<div class="row">
+
+<div class="group">
+<label>Нэр</label>
+<input type="text">
+</div>
+
+<div class="group">
+<label>Утас</label>
+<input type="text">
+</div>
+
+</div>
+
+<div class="group">
+<label>И-мэйл</label>
+<input type="email">
+</div>
+
+<div class="group">
+<label>Мессеж</label>
+<textarea></textarea>
+</div>
+
+<button class="submit">
+Хүсэлт илгээх
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+© 2026 БудТрейд ХХК — Бүх эрх хуулиар хамгаалагдсан
+</footer>
+
+</body>
+</html>
